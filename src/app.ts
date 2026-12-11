@@ -1,19 +1,20 @@
-import './env';
+import './env.js';
 import express from 'express';
 import type { Application, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import globalLimiter  from './middleware/rateLimiter';
-import errorHandler from './middleware/errorHandler';
-import importRouter from './routes/importRoute'
-import exportRouter from './routes/exportRoute';
-import sourcingRouter from './routes/sourcingRoute';
-import inspectionRouter from './routes/inspectionRoute';
-import businessTripRouter from './routes/businessTrip'
-import contactRouter from './routes/contactRoute';
+import globalLimiter from './middleware/rateLimiter.js';
+import errorHandler from './middleware/errorHandler.js';
+import importRouter from './routes/importRoute.js';
+import exportRouter from './routes/exportRoute.js';
+import sourcingRouter from './routes/sourcingRoute.js';
+import inspectionRouter from './routes/inspectionRoute.js';
+import businessTripRouter from './routes/businessTrip.js';
+import contactRouter from './routes/contactRoute.js';
 const app: Application = express();
 
+app.set('trust proxy', 1);
 app.use(globalLimiter);
 
 app.use(helmet({
@@ -41,6 +42,7 @@ app.use('/api/contact-us', contactRouter);
 
 
 
+app.get('/', (_req: Request, res: Response) => res.json({ code: 200, message: 'ok' }));
 app.get('/api/health', (req: Request, res: Response) => res.json({ code: 200, message: 'ok' }));
 app.use(errorHandler);
 export default app;

@@ -1,5 +1,5 @@
 import type { SendMailOptions } from 'nodemailer';
-import { mailer, MAIL_FROM, MAIL_TO } from '../config/mailer';
+import { getMailer, getMailFrom, getMailTo } from '../config/mailer.js';
 import type {
   Attachment,
   ImportInquiryData,
@@ -9,7 +9,7 @@ import type {
   BusinessTripInquiryData,
   ContactInfo,
   ContactUs
-} from '../utils/typeHelpers';
+} from '../utils/typeHelpers.js';
 
 /* =========================================================
  * Brand tokens — Straight Line Logistics & Trade
@@ -221,22 +221,23 @@ interface SendInquiryOptions {
 
 async function sendInquiryMail(opts: SendInquiryOptions) {
   const html = createInquiryTemplate(opts);
+  const mailTo = getMailTo();
 
   const mailOptions: SendMailOptions = {
-    from: MAIL_FROM,
-    to: MAIL_TO,
+    from: getMailFrom(),
+    to: mailTo,
     subject: opts.subject,
     html,
   };
   if (opts.replyTo) mailOptions.replyTo = opts.replyTo;
 
   try {
-    return await mailer.sendMail(mailOptions);
+    return await getMailer().sendMail(mailOptions);
   } catch (err) {
     // Log without leaking SMTP credentials
     console.error('[mail] failed to send inquiry', {
       subject: opts.subject,
-      to: MAIL_TO,
+      to: mailTo,
       error: err instanceof Error ? err.message : err,
     });
     throw err;

@@ -1,18 +1,30 @@
 import nodemailer, { type Transporter } from 'nodemailer';
-import { requireEnv } from '../utils/tshelpers';
+import { requireEnv } from '../utils/tshelpers.js';
 
-export const mailer: Transporter = nodemailer.createTransport({
-  host: requireEnv('EMAIL_HOST'),
-  port: Number(requireEnv('EMAIL_PORT')),
-  secure: requireEnv('EMAIL_SECURE') === 'true', // true for 465, false for 587
-  auth: {
-    user: requireEnv('EMAIL_USER'),
-    pass: requireEnv('EMAIL_PASS'),
-  },
-});
+let cachedMailer: Transporter | null = null;
+
+/** Lazily create the SMTP transporter so missing env vars do not crash server startup. */
+export function getMailer(): Transporter {
+  if (!cachedMailer) {
+    cachedMailer = nodemailer.createTransport({
+      host: requireEnv('EMAIL_HOST'),
+      port: Number(requireEnv('EMAIL_PORT')),
+      secure: requireEnv('EMAIL_SECURE') === 'true', // true for 465, false for 587
+      auth: {
+        user: requireEnv('EMAIL_USER'),
+        pass: requireEnv('EMAIL_PASS'),
+      },
+    });
+  }
+  return cachedMailer;
+}
 
 /** Default From address (e.g. `"Straight Line" <no-reply@straightline-int.com>`). */
-export const MAIL_FROM = requireEnv('MAIL_FROM');
+export function getMailFrom(): string {
+  return requireEnv('MAIL_FROM');
+}
 
 /** Internal recipient for all website inquiries. */
-export const MAIL_TO = requireEnv('MAIL_TO');
+export function getMailTo(): string {
+  return requireEnv('MAIL_TO');
+}

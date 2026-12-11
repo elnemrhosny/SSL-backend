@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { body } from "express-validator";
-import validate from '../middleware/validate'
-import { inspectionInquiry } from "../controllers/inquiry/inspection";
-import { upload } from "../config/cloudinary";
+import validate from '../middleware/validate.js';
+import { inspectionInquiry } from "../controllers/inquiry/inspection.js";
+import { upload } from "../config/cloudinary.js";
 const router = Router();
 
 

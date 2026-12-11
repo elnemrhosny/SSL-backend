@@ -1,7 +1,7 @@
-import asyncHandler from "../../utils/asyncHandler";
-import  { type LiveInspectionInquiryData , toAttachments } from "../../utils/typeHelpers";
+import asyncHandler from "../../utils/asyncHandler.js";
+import  { type LiveInspectionInquiryData , toAttachments } from "../../utils/typeHelpers.js";
 import type { Request, Response } from "express";
-import { sendLiveInspectionInquiry } from "../../utils/inquiryMail";
+import { sendLiveInspectionInquiry } from "../../utils/inquiryMail.js";
 
 
 export const inspectionInquiry = asyncHandler(async (req: Request, res: Response) => {

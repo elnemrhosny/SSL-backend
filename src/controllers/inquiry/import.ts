@@ -1,8 +1,8 @@
-import asyncHandler from "../../utils/asyncHandler";
+import asyncHandler from "../../utils/asyncHandler.js";
 import type { Request, Response } from 'express';
-import { toAttachments } from "../../utils/typeHelpers";
-import type { ImportInquiryData } from "../../utils/typeHelpers";
-import { sendImportInquiry } from "../../utils/inquiryMail";
+import { toAttachments } from "../../utils/typeHelpers.js";
+import type { ImportInquiryData } from "../../utils/typeHelpers.js";
+import { sendImportInquiry } from "../../utils/inquiryMail.js";
 
 export const fclInquiry = asyncHandler(async (req: Request, res: Response) => {
   const data: ImportInquiryData = {
@@ -27,7 +27,6 @@ export const fclInquiry = asyncHandler(async (req: Request, res: Response) => {
     attachments: toAttachments(req.files),
     shipmentType : 'FCL'
   };
-  await sendImportInquiry(data);
   await sendImportInquiry(data);
   res.status(201).json({code : 201 , message : 'Request successfull'})
 });

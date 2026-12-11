@@ -1,7 +1,7 @@
-import asyncHandler from "../../utils/asyncHandler";
-import  { type ExportInquiryData , toAttachments } from "../../utils/typeHelpers";
+import asyncHandler from "../../utils/asyncHandler.js";
+import  { type ExportInquiryData , toAttachments } from "../../utils/typeHelpers.js";
 import type { Request, Response } from "express";
-import { sendExportInquiry } from "../../utils/inquiryMail";
+import { sendExportInquiry } from "../../utils/inquiryMail.js";
 
 
 export const fclInquiry = asyncHandler(async (req: Request, res: Response) => {

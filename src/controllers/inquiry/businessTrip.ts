@@ -1,10 +1,7 @@
-import type { Request, Response, NextFunction } from 'express';
-import type {
-  toAttachments,
-  BusinessTripInquiryData,
-} from '../../utils/typeHelpers';
-import { sendBusinessTripInquiry  } from '../../utils/inquiryMail';
-import asyncHandler from '../../utils/asyncHandler';
+import type { Request, Response } from 'express';
+import type { BusinessTripInquiryData } from '../../utils/typeHelpers.js';
+import { sendBusinessTripInquiry } from '../../utils/inquiryMail.js';
+import asyncHandler from '../../utils/asyncHandler.js';
 
 export const businessTripInquiry = asyncHandler(async (req: Request, res: Response) => {
   const b = req.body;
